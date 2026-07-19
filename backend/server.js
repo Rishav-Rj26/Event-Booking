@@ -26,7 +26,7 @@ app.use('/api/bookings', bookingRoutes);
 const distPath = path.join(__dirname, '../frontend/dist');
 if (process.env.NODE_ENV === 'production' || fs.existsSync(distPath)) {
     app.use(express.static(distPath));
-    app.get('*', (req, res) => {
+    app.get('{/*path}', (req, res) => {
         res.sendFile(path.resolve(distPath, 'index.html'));
     });
 }
