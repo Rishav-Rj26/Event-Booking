@@ -206,9 +206,10 @@ From the **project root** (`Event-Booking/`):
 
 | Command | Description |
 |---------|-------------|
-| `npm run dev` | Start both backend (nodemon) + frontend (vite) |
-| `npm start` | Start both backend (node) + frontend (vite) |
-| `npm run install-all` | Install all dependencies (root + backend + frontend) |
+| `npm run dev` | Start both backend (nodemon) + frontend (vite) concurrently for local dev |
+| `npm start` | Start production server (`node backend/server.js`) serving API + static frontend |
+| `npm run build` | Install all dependencies across root/backend/frontend & build Vite bundle |
+| `npm run install-all` | Install all dependencies without building |
 
 From **backend/**:
 
@@ -226,6 +227,26 @@ From **frontend/**:
 | `npm run build` | Build for production |
 | `npm run lint` | Run ESLint |
 | `npm run preview` | Preview production build |
+
+---
+
+## ☁️ Deployment on Render
+
+This repository is **100% configured for 1-click or single-service deployment on Render** using a unified setup where Express serves both the backend API and the compiled Vite frontend.
+
+### Quick Deployment Steps
+1. **Push your code to GitHub / GitLab.**
+2. In your [Render Dashboard](https://dashboard.render.com), click **New +** > **Blueprint** (recommended) or **Web Service**.
+3. If using **Blueprint**, connect this repository. Render will automatically read `render.yaml` and prompt you for secrets (`MONGO_URI`, `EMAIL_USER`, `EMAIL_PASS`).
+4. If using **Manual Web Service**:
+   - **Build Command:** `npm run build`
+   - **Start Command:** `npm start`
+   - **Environment Variables:** Set `NODE_ENV=production`, `MONGO_URI`, `JWT_SECRET`, `EMAIL_USER`, `EMAIL_PASS`.
+
+> [!IMPORTANT]
+> Make sure **MongoDB Atlas Network Access** is set to allow `0.0.0.0/0` (Allow Access From Anywhere), as Render uses dynamic IP addresses.
+
+For complete step-by-step instructions, screenshots guide, database seeding in production shell, and troubleshooting, read the complete guide: **[DEPLOYMENT.md](file:///a:/Test/Event-Booking/DEPLOYMENT.md)**.
 
 ---
 
