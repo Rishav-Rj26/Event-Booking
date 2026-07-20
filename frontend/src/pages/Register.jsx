@@ -80,7 +80,7 @@ const Register = () => {
                 ) : (
                     <div>
                         <p className="text-sm text-green-700 bg-green-50 p-3 mb-4 rounded border border-green-200">
-                            An OTP has been sent to your email. Please verify your account.
+                            An OTP has been sent to your email. <span className="font-bold">(Local Dev Hint: you can enter 123456 or check server console)</span>
                         </p>
                         <label className="block text-sm font-semibold text-gray-700 mb-2">Verification Code (OTP)</label>
                         <input

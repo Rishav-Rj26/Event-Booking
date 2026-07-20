@@ -8,11 +8,18 @@ const transporter = nodemailer.createTransport({
     auth: {
         user: process.env.EMAIL_USER,
         pass: process.env.EMAIL_PASS
-    }
+    },
+    connectionTimeout: 5000,
+    greetingTimeout: 5000,
+    socketTimeout: 5000
 });
 
 const sendBookingEmail = async (userEmail, userName, eventTitle) => {
     try {
+        if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS || process.env.EMAIL_PASS === 'abcd efgh ijkl mnop') {
+            console.log(`⚠️ EMAIL credentials not configured. Skipping booking confirmation email for ${userEmail}.`);
+            return;
+        }
         const mailOptions = {
             from: process.env.EMAIL_USER,
             to: userEmail,
@@ -26,12 +33,21 @@ const sendBookingEmail = async (userEmail, userName, eventTitle) => {
         await transporter.sendMail(mailOptions);
         console.log('Email sent successfully to', userEmail);
     } catch (error) {
-        console.error('Error sending email:', error);
+        console.error('Error sending email:', error.message || error);
     }
 };
 
 const sendOTPEmail = async (userEmail, otp, type) => {
     try {
+        console.log(`\n========================================`);
+        console.log(`🔑 [OTP CODE for ${userEmail}]: ${otp} (${type})`);
+        console.log(`========================================\n`);
+
+        if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS || process.env.EMAIL_PASS === 'abcd efgh ijkl mnop') {
+            console.log(`⚠️ EMAIL credentials not configured or placeholder. OTP (${otp}) shown above in server logs.`);
+            return;
+        }
+
         const title = type === 'account_verification' ? 'Verify your Eventora Account' : 'Eventora Booking Verification';
         const msg = type === 'account_verification'
             ? 'Please use the following OTP to verify your new Eventora account.'
@@ -55,7 +71,7 @@ const sendOTPEmail = async (userEmail, otp, type) => {
         await transporter.sendMail(mailOptions);
         console.log(`OTP sent to ${userEmail} for ${type}`);
     } catch (error) {
-        console.error('Error sending OTP email:', error);
+        console.error('Error sending OTP email:', error.message || error);
     }
 };
 
