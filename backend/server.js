@@ -22,12 +22,24 @@ app.use('/api/auth', authRoutes);
 app.use('/api/events', eventRoutes);
 app.use('/api/bookings', bookingRoutes);
 
+// Also mount routes without /api prefix to prevent 404 errors if VITE_API_URL is configured without /api
+app.use('/auth', authRoutes);
+app.use('/events', eventRoutes);
+app.use('/bookings', bookingRoutes);
+
 // Serve Frontend Static Files (in production or when built on Render)
 const distPath = path.join(__dirname, '../frontend/dist');
-if (process.env.NODE_ENV === 'production' || fs.existsSync(distPath)) {
+const indexHtmlPath = path.resolve(distPath, 'index.html');
+
+if (fs.existsSync(indexHtmlPath)) {
     app.use(express.static(distPath));
-    app.get('{/*path}', (req, res) => {
-        res.sendFile(path.resolve(distPath, 'index.html'));
+    app.use((req, res) => {
+        res.sendFile(indexHtmlPath);
+    });
+} else {
+    // If static build doesn't exist (e.g. standalone API deployment on Render), return friendly API status instead of 404
+    app.get('/', (req, res) => {
+        res.json({ status: 'active', message: 'Eventora API Server is running successfully!', apiEndpoints: '/api/events' });
     });
 }
 

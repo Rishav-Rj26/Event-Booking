@@ -1,7 +1,14 @@
 import axios from 'axios';
 
+let baseURL = import.meta.env.VITE_API_URL || 'https://event-booking-back-1d51.onrender.com/api';
+
+// Ensure baseURL ends with /api if an absolute backend domain is provided without /api
+if (baseURL && !baseURL.endsWith('/api') && !baseURL.endsWith('/api/')) {
+    baseURL = baseURL.replace(/\/+$/, '') + '/api';
+}
+
 const api = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || 'https://event-booking-back-1d51.onrender.com/api',
+    baseURL,
 });
 
 api.interceptors.request.use((config) => {
