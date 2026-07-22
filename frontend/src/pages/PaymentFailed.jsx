@@ -1,20 +1,34 @@
 import { Link } from 'react-router-dom';
-import { FaTimesCircle } from 'react-icons/fa';
+import { FaTimesCircle, FaArrowRight } from 'react-icons/fa';
 
 const PaymentFailed = () => {
     return (
-        <div className="min-h-[70vh] flex flex-col items-center justify-center p-4">
-            <div className="bg-white p-10 rounded-3xl shadow-2xl max-w-md w-full text-center border-t-8 border-red-500 transform transition-all hover:-translate-y-1">
-                <FaTimesCircle className="text-red-500 text-7xl mx-auto mb-6 drop-shadow-sm" />
-                <h1 className="text-4xl font-black text-gray-900 mb-4">Booking Failed</h1>
-                <p className="text-gray-500 mb-8 text-lg">We couldn't process your payment. Please ensure your payment details are correct and try again.</p>
-                <div className="space-y-4">
-                    <Link to="/" className="block w-full bg-red-500 hover:bg-red-600 text-white font-bold py-4 px-6 rounded-xl transition shadow-lg hover:shadow-xl">
-                        Return to Events
-                    </Link>
-                    <Link to="/dashboard" className="block w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-4 px-6 rounded-xl transition">
-                        Go to Dashboard
-                    </Link>
+        <div className="min-h-[70vh] flex flex-col items-center justify-center p-4 animate-fade-in-up">
+            <div className="relative max-w-md w-full">
+                {/* Glow */}
+                <div className="absolute -inset-4 bg-red-500/10 rounded-3xl blur-2xl"></div>
+
+                <div className="relative glass-strong p-10 rounded-2xl text-center" style={{ borderTop: '3px solid', borderImage: 'linear-gradient(135deg, #ef4444, #f97316) 1' }}>
+                    {/* Animated icon */}
+                    <div className="relative inline-block mb-6">
+                        <div className="absolute inset-0 bg-red-500/20 rounded-full blur-xl animate-pulse"></div>
+                        <FaTimesCircle className="relative text-red-400 text-7xl drop-shadow-lg animate-shake" />
+                    </div>
+
+                    <h1 className="text-3xl md:text-4xl font-black text-white mb-3">Booking Failed</h1>
+                    <p className="text-white/40 mb-8 text-base leading-relaxed">
+                        We couldn't process your payment. Please ensure your payment details are correct and try again.
+                    </p>
+
+                    <div className="space-y-3">
+                        <Link to="/" className="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-400 hover:to-orange-400 text-white font-bold py-4 px-6 rounded-xl transition-all shadow-lg shadow-red-500/20 hover:shadow-red-500/30 hover:-translate-y-0.5 group">
+                            Return to Events
+                            <FaArrowRight className="text-sm group-hover:translate-x-1 transition-transform" />
+                        </Link>
+                        <Link to="/dashboard" className="block w-full btn-glass py-4 px-6 rounded-xl text-center">
+                            Go to Dashboard
+                        </Link>
+                    </div>
                 </div>
             </div>
         </div>

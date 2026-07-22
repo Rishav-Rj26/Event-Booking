@@ -1,6 +1,7 @@
 import { useState, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { useNavigate, Link } from 'react-router-dom';
+import { FaEnvelope, FaLock, FaKey } from 'react-icons/fa';
 
 const Login = () => {
     const [email, setEmail] = useState('');
@@ -40,64 +41,96 @@ const Login = () => {
     };
 
     return (
-        <div className="max-w-md mx-auto mt-20 bg-white p-8 rounded-xl shadow-lg border border-gray-100">
-            <div className="text-center mb-8">
-                <h2 className="text-3xl font-extrabold text-gray-900 mb-2">Welcome Back</h2>
-                <p className="text-gray-500">Sign in to your Eventora account</p>
-            </div>
-
-            {error && <div className="bg-red-50 text-red-600 p-3 rounded-lg mb-6 text-center shadow-inner border border-red-100">{error}</div>}
-
-            <form onSubmit={handleSubmit} className="space-y-6">
-                {!showOTP ? (
-                    <>
-                        <div>
-                            <label className="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
-                            <input
-                                type="email"
-                                required
-                                className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-gray-700 focus:border-gray-700 transition shadow-sm"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                            />
+        <div className="min-h-[80vh] flex items-center justify-center px-4 animate-fade-in-up">
+            <div className="w-full max-w-md">
+                {/* Glowing card */}
+                <div className="relative">
+                    <div className="absolute -inset-1 bg-gradient-to-r from-fuchsia-500/15 via-purple-500/10 to-fuchsia-500/15 rounded-2xl blur-xl opacity-60"></div>
+                    <div className="relative glass-strong rounded-2xl p-8 md:p-10">
+                        {/* Header */}
+                        <div className="text-center mb-8">
+                            <h2 className="text-3xl font-extrabold text-white mb-2">Welcome Back</h2>
+                            <p className="text-white/40">Sign in to your EventBooker account</p>
                         </div>
-                        <div>
-                            <label className="block text-sm font-semibold text-gray-700 mb-2">Password</label>
-                            <input
-                                type="password"
-                                required
-                                className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-gray-700 focus:border-gray-700 transition shadow-sm"
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
-                            />
-                        </div>
-                    </>
-                ) : (
-                    <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">Verification Code (OTP)</label>
-                        <input
-                            type="text"
-                            required
-                            placeholder="6-digit code"
-                            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-gray-700 transition shadow-sm font-bold tracking-widest text-center text-lg"
-                            value={otp}
-                            onChange={(e) => setOtp(e.target.value)}
-                            maxLength="6"
-                        />
+
+                        {/* Error */}
+                        {error && (
+                            <div className="bg-red-500/10 border border-red-500/20 text-red-400 p-3.5 rounded-xl mb-6 text-center text-sm animate-shake">
+                                {error}
+                            </div>
+                        )}
+
+                        <form onSubmit={handleSubmit} className="space-y-5">
+                            {!showOTP ? (
+                                <>
+                                    <div>
+                                        <label className="block text-xs font-bold text-white/50 uppercase tracking-wider mb-2">Email Address</label>
+                                        <div className="relative">
+                                            <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20" />
+                                            <input
+                                                type="email"
+                                                required
+                                                className="input-glass pl-11"
+                                                value={email}
+                                                onChange={(e) => setEmail(e.target.value)}
+                                                placeholder=""
+                                            />
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label className="block text-xs font-bold text-white/50 uppercase tracking-wider mb-2">Password</label>
+                                        <div className="relative">
+                                            <FaLock className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20" />
+                                            <input
+                                                type="password"
+                                                required
+                                                className="input-glass pl-11"
+                                                value={password}
+                                                onChange={(e) => setPassword(e.target.value)}
+                                                placeholder=""
+                                            />
+                                        </div>
+                                    </div>
+                                </>
+                            ) : (
+                                <div className="animate-fade-in-up">
+                                    <label className="block text-xs font-bold text-white/50 uppercase tracking-wider mb-2">Verification Code (OTP)</label>
+                                    <div className="relative">
+                                        <FaKey className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20" />
+                                        <input
+                                            type="text"
+                                            required
+                                            placeholder=""
+                                            className="input-glass pl-11 text-center text-lg font-bold tracking-[0.3em]"
+                                            value={otp}
+                                            onChange={(e) => setOtp(e.target.value)}
+                                            maxLength="6"
+                                        />
+                                    </div>
+                                </div>
+                            )}
+
+                            <button
+                                type="submit"
+                                disabled={loading}
+                                className="btn-gradient w-full py-3.5 text-base rounded-xl mt-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                                {loading ? (
+                                    <span className="flex items-center justify-center gap-2">
+                                        <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" /></svg>
+                                        Processing...
+                                    </span>
+                                ) : (showOTP ? 'Verify OTP & Log In' : 'Sign In')}
+                            </button>
+                        </form>
+
+                        <p className="text-center mt-8 text-white/40 text-sm">
+                            Don't have an account?{' '}
+                            <Link to="/register" className="text-fuchsia-400 font-bold hover:text-fuchsia-300 transition-colors">Sign up</Link>
+                        </p>
                     </div>
-                )}
-                <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full bg-gray-900 text-white font-bold py-3 rounded-lg hover:bg-black focus:ring-4 focus:ring-gray-200 transition shadow-md"
-                >
-                    {loading ? 'Processing...' : (showOTP ? 'Verify OTP & Log In' : 'Sign In')}
-                </button>
-            </form>
-
-            <p className="text-center mt-8 text-gray-600">
-                Don't have an account? <Link to="/register" className="text-gray-900 font-bold hover:underline">Sign up</Link>
-            </p>
+                </div>
+            </div>
         </div>
     );
 };
