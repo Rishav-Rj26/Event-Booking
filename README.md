@@ -1,4 +1,4 @@
-# 🎫 Eventora — Event Booking Platform
+# 🎫 EventBooker — Event Booking Platform
 
 A full-stack event booking web application built with the **MERN stack** (MongoDB, Express.js, React, Node.js). Users can browse events, register with OTP email verification, and book tickets. Admins can create events, manage bookings, and track revenue — all from a sleek, modern dashboard.
 
